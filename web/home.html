@@ -1,0 +1,34 @@
+<div class="columns">
+  <div>
+    <section>
+      <h2>Study next</h2>
+      <p class="big">{{study_next}}</p>
+    </section>
+    <section>
+      <h2>Needs attention</h2>
+      {{warnings}}
+    </section>
+    <section>
+      <h2>Next deadline</h2>
+      <p class="big">{{next_deadline}}</p>
+      <p><a href="/deadlines">All deadlines &rarr;</a></p>
+    </section>
+  </div>
+  <div class="side">
+    <section>
+      <h2>Syllabus progress</h2>
+      {{progress}}
+      <p><a href="/syllabus">All topics &rarr;</a></p>
+    </section>
+    <section>
+      <h2>Your numbers</h2>
+      <p>{{streak}}</p>
+      <p>{{accuracy}}</p>
+    </section>
+    <section>
+      <h2>Practice</h2>
+      <p>{{quiz_summary}}</p>
+      <form method="get" action="/quiz"><button>Start the quiz</button></form>
+    </section>
+  </div>
+</div>

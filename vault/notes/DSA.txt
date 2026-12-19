@@ -1,0 +1,7 @@
+A stack is a data structure where the last item added is the first one removed. This rule is called LIFO. Undo features use a stack.
+
+A queue is a data structure where the first item added is the first one removed. This rule is called FIFO. A line of people at a shop is a queue.
+
+A hash map stores key and value pairs. It finds the value for a key very quickly on average, without scanning every item.
+
+A priority queue always gives the most important item first. It is usually built as a heap.

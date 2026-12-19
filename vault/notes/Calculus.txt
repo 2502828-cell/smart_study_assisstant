@@ -1,0 +1,5 @@
+A limit describes the value that a function approaches as x gets closer to a point.
+
+A derivative measures how fast a function changes at a point. It is the slope of the tangent line.
+
+Continuity means that a function has no jumps or breaks at a point.

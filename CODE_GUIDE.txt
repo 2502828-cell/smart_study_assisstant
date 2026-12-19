@@ -1,0 +1,64 @@
+SMART STUDY ASSISTANT - GUIDE (plain words, for your viva)
+
+WHAT THE PROGRAM IS FOR
+You keep your notes, syllabus and deadlines here. It tells you what to study next, finds answers in your own notes,
+explains them with a local AI, quizzes you on your notes and warns you in red when you are falling behind.
+Everything is saved in plain text files in the vault folder.
+
+THE FEATURES AND HOW EACH ONE WORKS
+Today        Study next: the course with the lowest syllabus percent that is not finished (study_next_advice).
+             Needs attention: every warning in red (all_warnings). The red number on the Today tab counts them.
+             Study streak: days in a row with some study (study_streak, uses a hash_set of dates).
+             Quiz numbers: how many questions you answered and your accuracy.
+Ask          search_notes splits the question into words, ignores filler words, looks each word up in word_index and
+             adds a point to every paragraph that has it. A priority_heap gives the best paragraphs. They are shown
+             with the matching words highlighted. explain_from_notes sends only those paragraphs to Ollama for a short
+             explanation. If nothing matches you are told, and you can ask the AI from its own knowledge (labelled).
+Notes        Paste notes for a course; save_paragraph appends them to vault/notes/Course.txt and rebuilds the word index.
+             suggest_topic guesses which syllabus topic the notes cover. Click a course name to read all its notes.
+             Import files: import_inbox files notes, syllabus and deadline files from vault/inbox (a queue gives the order).
+Syllabus     percent_done per course, and a Done button per topic (mark_topic). A red "no notes yet" tag shows on a
+             topic when no paragraph of that course mentions its words (topic_has_notes, uses word_index).
+Quiz         build_cards turns sentences like "A stack is a structure where..." into "_____ is a structure where...".
+             pick_card gives every card a need score (new = 2, wrong answers raise it, right answers lower it) and a
+             priority_heap picks the card you need most. record_answer saves counts in vault/quiz_scores.csv.
+             Weak spots lists the questions you miss most (weak_card_positions, another heap).
+Deadlines    Kept in a min-heap, so the nearest date is always first. Study plan (study_plan in planner.h): for each
+             deadline whose course has a syllabus, topics left divided by days left gives topics per day.
+             1 or more per day is Urgent (red), 0.5 or more is Keep an eye on it, below that is On track.
+             A heap orders the plan so the most urgent comes first.
+Undo         Every change that can be undone pushes an action on a linked_stack; undo_last_action reverses the top one.
+Warnings     A course is behind when the average of the other courses minus its own percent is bigger than
+             behind_points. A course is stale when you have not studied it for more than stale_days. Also: topics with no
+             notes, and urgent study-plan rows.
+
+FILES
+data_structures.h  the data structures, written by hand
+  dynamic_array     a list that grows by doubling its memory block when full
+  linked_stack      nodes linked together; add and remove at the top (last in, first out)
+  linked_queue      nodes with a head and tail; add at the back, remove at the front (first in, first out)
+  hash_map          a hash table; the key is turned into a number that picks a bucket; each bucket is a linked list
+  hash_set          a hash_map that only remembers keys
+  priority_heap     a binary heap stored in an array; the best item is always at position 0
+  pair_of           two values together
+storage.h          record types, the data in memory, helper functions, reading and writing the files
+search.h           the word index and search_notes
+study.h            courses, syllabus topics, progress, notes gaps, streak, warnings, study_next_advice
+quiz.h             questions from your notes, picking the next one, answers, weak spots, accuracy
+deadlines.h        deadlines in a min-heap
+planner.h          the study plan and the combined list of warnings
+undo.h             undo_last_action
+ai.h               talks to Ollama
+importer.h         import_inbox
+server.h           connects the browser to the functions above and fills the web/*.html files
+main.cpp           loads everything, opens the browser, starts the server
+The algorithm library is used for sort (course names and file names are sorted with it).
+
+WHICH STRUCTURE DOES WHAT
+hash_map       word index; marks per question; quiz right and wrong counts; settings; courses; template placeholders
+hash_set       filler words; words already counted; dates studied (streak); duplicate rows when importing
+priority_heap  best notes for a question; the question you need most; weak spots; course furthest behind;
+               nearest deadline; most urgent study-plan row
+linked_stack   undo
+linked_queue   order in which inbox files are imported
+dynamic_array  paragraphs, deadlines, topics, cards, every list of results

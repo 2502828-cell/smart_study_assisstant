@@ -1,0 +1,6 @@
+Stacks and queues
+Hash maps
+Priority queues and heaps
+Trees
+Graphs
+Sorting algorithms

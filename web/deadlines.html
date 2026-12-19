@@ -1,0 +1,23 @@
+<div class="narrow">
+  <section>
+    <h2>Study plan</h2>
+    <p class="hint">How fast you must cover the syllabus to be ready for each deadline.</p>
+    {{plan}}
+  </section>
+  <section>
+    <h2>Coming up</h2>
+    {{deadline_list}}
+    <form method="post" action="/undo"><button class="plain">Undo last action</button></form>
+  </section>
+  <section>
+    <h2>Add a deadline</h2>
+    <form method="post" action="/deadline">
+      <div class="fields">
+        <div><label for="date">Date (2026-12-20)</label><input id="date" name="date" required></div>
+        <div><label for="course">Course</label><input id="course" name="course" required></div>
+        <div><label for="title">Title</label><input id="title" name="title" required></div>
+      </div>
+      <button>Add deadline</button>
+    </form>
+  </section>
+</div>

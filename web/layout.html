@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Study Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="{{page_class}}">
+<header class="top">
+  <h1><a href="/">Smart Study Assistant</a></h1>
+  <p class="status">{{status}}</p>
+</header>
+<nav class="nav">
+  <a class="nav-home" href="/">Today {{alert_badge}}</a>
+  <a class="nav-ask" href="/ask">Ask</a>
+  <a class="nav-notes" href="/notes">Notes</a>
+  <a class="nav-syllabus" href="/syllabus">Syllabus</a>
+  <a class="nav-quiz" href="/quiz">Quiz</a>
+  <a class="nav-deadlines" href="/deadlines">Deadlines</a>
+</nav>
+<div class="wrap">
+{{content}}
+</div>
+</body>
+</html>

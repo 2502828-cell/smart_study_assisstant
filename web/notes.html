@@ -1,0 +1,39 @@
+<div class="narrow">
+  <section>
+    <h2>Add notes</h2>
+    <form method="post" action="/paragraph">
+      <label for="course">Course</label>
+      <input id="course" name="course" required>
+      <label for="text">Your notes (leave a blank line between paragraphs)</label>
+      <textarea id="text" name="text" rows="7" required></textarea>
+      <button>Save notes</button>
+    </form>
+    <p class="hint">Write full sentences, for example: A stack is a structure where the last item added is removed first. The quiz is made from sentences like these.</p>
+  </section>
+  <section>
+    <h2>Upload a file</h2>
+    <form method="post" action="/upload" enctype="multipart/form-data">
+      <label for="kind">What is in the file?</label>
+      <select id="kind" name="kind">
+        <option value="notes">Notes (.txt)</option>
+        <option value="syllabus">Syllabus, one topic per line (.txt)</option>
+        <option value="deadlines">Deadlines (.csv)</option>
+      </select>
+      <label for="upload_course">Course name (leave empty to use the file name)</label>
+      <input id="upload_course" name="course" placeholder="Calculus">
+      <label for="file">File</label>
+      <input id="file" name="file" type="file" accept=".txt,.csv" required>
+      <button>Upload</button>
+    </form>
+    <p class="hint">A deadlines file must start with the line: date,course,title,done</p>
+  </section>
+  <section>
+    <h2>Import from the inbox folder</h2>
+    <p>You can also put files into <b>vault/inbox</b> yourself and press the button.</p>
+    <form method="post" action="/import"><button class="plain">Import the inbox</button></form>
+  </section>
+  <section>
+    <h2>Your notes</h2>
+    {{courses}}
+  </section>
+</div>
